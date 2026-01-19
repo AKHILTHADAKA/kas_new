@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sammakka Saralamma Jathara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+/* RESET */
+body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+
+/* NAV LINKS */
+.nav-link{
+  font-size:clamp(14px,1.1vw,18px);
+  font-weight:500;
+  color:#000 !important;
+}
+.nav-link:hover{color:#c40000 !important}
+
+/* LOGOS */
+.logos{
+  display:flex;
+  align-items:center;
+  gap:clamp(10px,2vw,24px);
+}
+
+.logo img{
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  max-height:clamp(38px,6vw,80px);
+}
+
+.logo-main img{
+  max-height:clamp(45px,7vw,95px);
+}
+
+.logo-state img,
+.logo-extra img{
+  max-height:clamp(38px,6vw,75px);
+}
+
+/* NAVBAR FIX */
+.navbar{
+  background:#fff;
+  padding:0;
+}
+
+.navbar .container-fluid{
+  padding:12px 24px;
+}
+
+/* DROPDOWN */
+.dropdown-menu a:hover{
+  background:#f8f9fa;
+  color:#c40000 !important;
+}
+
+/* MOBILE */
+@media(max-width:991px){
+  .navbar{
+    padding:10px 0;
+  }
+
+  .offcanvas .nav-item{
+    border-bottom:1px solid #eee;
+  }
+
+  .offcanvas .nav-link{
+    padding:15px 10px;
+    font-size:16px;
+    font-weight:600;
+    color:#c40000 !important;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .offcanvas .nav-link::after{
+    content:"+";
+    width:32px;
+    height:32px;
+    background:#f1f1f1;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#00bcd4;
+  }
+
+  .offcanvas .nav-link.active::after{
+    content:"-";
+  }
+
+  .offcanvas .dropdown-menu{
+    display:block;
+    position:static;
+    border:none;
+    padding-left:15px;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+    background:transparent;
+  }
+
+  .offcanvas .dropdown-menu a{
+    padding:8px 0;
+    font-size:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container-fluid">
+
+    <!-- LOGOS -->
+    <div class="logos">
+      <a href="#" class="logo logo-main">
+        <img src="logo.png" alt="Sammakka Saralamma Jathara">
+      </a>
+
+      <a href="#" class="logo logo-state">
+        <img src="Emblem_of_Telangana.svg" alt="Telangana Emblem">
+      </a>
+
+      <a href="#" class="logo logo-extra">
+        <img src="ts_1.webp" alt="Telangana Rising">
+      </a>
+    </div>
+
+    <!-- TOGGLER -->
+    <button class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- DESKTOP MENU -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center" id="navWrapper">
+
+        <li class="nav-item dropdown">
+          <a class="nav-link px-3">About</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item">About Jathara</a></li>
+            <li><a class="dropdown-item">History</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link px-3">GSRTC Info</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item">Bus Routes</a></li>
+            <li><a class="dropdown-item">Timings</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3">Budget</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3">Gallery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3">Room Bookings</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3">Nearby Attractions</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3">Contact Us</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- OFFCANVAS -->
+<div class="offcanvas offcanvas-end" id="mobileMenu">
+  <div class="offcanvas-header">
+    <h5>Menu</h5>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body" id="offcanvasBody"></div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const navWrapper = document.getElementById("navWrapper");
+const offcanvasBody = document.getElementById("offcanvasBody");
+const mainNavbar = document.getElementById("mainNavbar");
+const offcanvasEl = document.getElementById("mobileMenu");
+const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl);
+
+/* MOVE MENU */
+function handleMenu(){
+  if(window.innerWidth < 992){
+    if(!offcanvasBody.contains(navWrapper)){
+      offcanvasBody.appendChild(navWrapper);
+      mainNavbar.classList.remove("show");
+    }
+  }else{
+    offcanvas.hide();
+    if(!mainNavbar.contains(navWrapper)){
+      mainNavbar.appendChild(navWrapper);
+    }
+    resetAccordion();
+  }
+}
+
+/* MOBILE ACCORDION */
+document.addEventListener("click",e=>{
+  if(window.innerWidth >= 992) return;
+
+  const link = e.target.closest(".nav-link");
+  if(!link) return;
+
+  const submenu = link.nextElementSibling;
+  if(!submenu || !submenu.classList.contains("dropdown-menu")) return;
+
+  e.preventDefault();
+
+  document.querySelectorAll(".offcanvas .dropdown-menu").forEach(menu=>{
+    if(menu !== submenu){
+      menu.style.maxHeight=null;
+      menu.previousElementSibling.classList.remove("active");
+    }
+  });
+
+  if(submenu.style.maxHeight){
+    submenu.style.maxHeight=null;
+    link.classList.remove("active");
+  }else{
+    submenu.style.maxHeight=submenu.scrollHeight+"px";
+    link.classList.add("active");
+  }
+});
+
+/* RESET */
+function resetAccordion(){
+  document.querySelectorAll(".dropdown-menu").forEach(m=>m.style.maxHeight=null);
+  document.querySelectorAll(".nav-link").forEach(l=>l.classList.remove("active"));
+}
+
+window.addEventListener("load",handleMenu);
+window.addEventListener("resize",handleMenu);
+</script>
+
+</body>
+</html>
